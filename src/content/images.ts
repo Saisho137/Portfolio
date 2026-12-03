@@ -2,6 +2,7 @@ import type { StaticImageData } from 'next/image';
 
 import agendaComfama from '@/assets/images/projects/agenda-comfama.png';
 import arka from '@/assets/images/projects/arka.png';
+import kakeibo from '@/assets/images/projects/kakeibo.png';
 import portfolio from '@/assets/images/projects/portfolio.png';
 
 /**
@@ -11,6 +12,7 @@ import portfolio from '@/assets/images/projects/portfolio.png';
 export const projectImages: Record<string, StaticImageData> = {
   'agenda-comfama': agendaComfama,
   arka,
+  kakeibo,
   portfolio
 };
 

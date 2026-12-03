@@ -28,6 +28,16 @@
       "tags": ["Gatsby", "GraphQL", "Contentful", "SEO", "ARIA"]
     },
     {
+      "name": "Kakeibo",
+      "description": "Free and open source personal finance app for Android: fast expense tracking in the style of Monefy, classified into the four Kakeibo pillars. Works offline, with 99% test coverage. The link leads to the APK download.",
+      "url": "https://github.com/Saisho137/saisho_kakeibo/releases/latest",
+      "image": {
+        "id": "kakeibo",
+        "alt": "Four Kakeibo screens: home with the spending donut by category, a new expense, the history by day and the home in the Ai theme, dark mode"
+      },
+      "tags": ["Flutter", "Dart", "Bloc", "SQLite", "Clean Architecture"]
+    },
+    {
       "name": "Portfolio",
       "description": "This site: one static, bilingual page with three swappable styles in native HTML and CSS, scoring 100 in Lighthouse accessibility, best practices and SEO.",
       "url": "https://github.com/Saisho137/Portfolio",

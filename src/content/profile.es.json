@@ -28,6 +28,16 @@
       "tags": ["Gatsby", "GraphQL", "Contentful", "SEO", "ARIA"]
     },
     {
+      "name": "Kakeibo",
+      "description": "App de finanzas personales para Android, gratis y de código abierto: registro rápido de gastos al estilo Monefy, clasificados en los cuatro pilares del Kakeibo. Funciona sin conexión y tiene 99 % de cobertura de pruebas. El enlace lleva a la descarga del APK.",
+      "url": "https://github.com/Saisho137/saisho_kakeibo/releases/latest",
+      "image": {
+        "id": "kakeibo",
+        "alt": "Cuatro pantallas de Kakeibo: inicio con la dona de gastos por categoría, registro de un gasto, historial por día y el inicio con el tema Ai en modo oscuro"
+      },
+      "tags": ["Flutter", "Dart", "Bloc", "SQLite", "Clean Architecture"]
+    },
+    {
       "name": "Portfolio",
       "description": "Este sitio: una página estática y bilingüe con tres estilos intercambiables en HTML y CSS nativos, con 100 en accesibilidad, buenas prácticas y SEO de Lighthouse.",
       "url": "https://github.com/Saisho137/Portfolio",
