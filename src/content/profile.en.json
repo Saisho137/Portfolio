@@ -18,18 +18,8 @@
   },
   "projects": [
     {
-      "name": "Agenda Comfama",
-      "description": "Cultural agenda for a major Colombian client: +23% new users, +29% engaged sessions and +34% interaction time in 3 months.",
-      "url": "https://www.comfama.com/agenda/",
-      "image": {
-        "id": "agenda-comfama",
-        "alt": "Agenda Comfama home page"
-      },
-      "tags": ["Gatsby", "GraphQL", "Contentful", "SEO", "ARIA"]
-    },
-    {
       "name": "Kakeibo",
-      "description": "Free and open source personal finance app for Android: fast expense tracking in the style of Monefy, classified into the four Kakeibo pillars. Works offline, with 99% test coverage. The link leads to the APK download.",
+      "description": "Open source personal finance app for Android: fast expense tracking in the style of Monefy, with recurring payments, reminders and debts. The link leads to the APK download.",
       "url": "https://github.com/Saisho137/saisho_kakeibo/releases/latest",
       "image": {
         "id": "kakeibo",
@@ -56,6 +46,16 @@
         "alt": "Arka container diagram (C4 level 2): API Gateway, microservices and Apache Kafka"
       },
       "tags": ["Java", "Spring WebFlux", "Kafka", "PostgreSQL", "MongoDB", "AWS"]
+    },
+    {
+      "name": "Agenda Comfama",
+      "description": "Cultural agenda for a major Colombian client: +23% new users, +29% engaged sessions and +34% interaction time in 3 months.",
+      "url": "https://www.comfama.com/agenda/",
+      "image": {
+        "id": "agenda-comfama",
+        "alt": "Agenda Comfama home page"
+      },
+      "tags": ["Gatsby", "GraphQL", "Contentful", "SEO", "ARIA"]
     }
   ],
   "experience": [

@@ -246,9 +246,18 @@
   }
 
   /* ── Work ── */
+  /* `--cols` (set by the skin from the number of projects) caps the cards per row: a
+     column is never narrower than 1/cols of the row, nor than 18rem on small screens.
+     Each card stays at most 36rem wide, so 2 per row don't turn into posters on wide screens */
   .grid {
+    --cols: 3;
+
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    max-inline-size: calc(var(--cols) * 36rem + (var(--cols) - 1) * var(--pad));
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, max(18rem, (100% - (var(--cols) - 1) * var(--pad)) / var(--cols))), 1fr)
+    );
     gap: var(--pad);
   }
 
@@ -256,6 +265,33 @@
     display: grid;
     align-content: start;
     gap: 0.75rem;
+
+    &:has(.cardLink:focus-visible) {
+      outline: 2px solid var(--fg);
+      outline-offset: 2px;
+    }
+  }
+
+  /* Two classes: beats `.skin a`. The ::after covers the card (positioned by the inspector) */
+  .skin .cardLink {
+    text-decoration: none;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+
+    @media (hover: hover) {
+      .card:hover & {
+        background: var(--fg);
+        color: var(--bg);
+      }
+    }
   }
 
   .shot {
@@ -307,10 +343,8 @@
     font-size: var(--tag);
   }
 
-  .meta {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
+  /* Two classes: beats `.skin p` */
+  .skin .meta {
     color: var(--dim);
     font-size: var(--tag);
   }

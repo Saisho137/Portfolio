@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import type { FC } from 'react';
+import type { CSSProperties, FC } from 'react';
 
 import { CopyEmail } from '@/components/CopyEmail';
 import { CurrentYear } from '@/components/CurrentYear';
@@ -17,6 +17,9 @@ import styles from './RawBwSkin.module.css';
  * Every element with `data-el` is drawn as a DevTools-like inspected box,
  * with the selector printed on its corner (decoration hidden from AT in CSS).
  */
+/** At most 3 cards per row; exactly 4 go 2 × 2 instead of leaving one alone on the last row */
+const projectColumns = (count: number) => (count === 4 ? 2 : 3);
+
 const RawBwSkin: FC<SkinProps> = ({ profile, dict, lang }) => {
   const { name, role, summary, about, links, projects, experience, education } = profile;
   const { certifications, languages, skills } = profile;
@@ -81,7 +84,10 @@ const RawBwSkin: FC<SkinProps> = ({ profile, dict, lang }) => {
 
         <section id='work' data-el='section#work'>
           <h2>{t.work}</h2>
-          <div className={styles.grid}>
+          <div
+            className={styles.grid}
+            style={{ '--cols': projectColumns(projects.length) } as CSSProperties}
+          >
             {projects.map((project) => (
               <article key={project.name} className={styles.card} data-el='article.card'>
                 {project.image ? (
@@ -90,26 +96,25 @@ const RawBwSkin: FC<SkinProps> = ({ profile, dict, lang }) => {
                     src={getProjectImage(project.image.id)}
                     alt={project.image.alt}
                     placeholder='blur'
-                    sizes='(width >= 62rem) 30vw, (width >= 40rem) 45vw, 90vw'
+                    sizes={`(width >= 62rem) ${projectColumns(projects.length) === 2 ? 45 : 30}vw, (width >= 40rem) 45vw, 90vw`}
                   />
                 ) : (
                   <div className={`${styles.shot} ${styles.placeholder}`} aria-hidden='true'>
                     {t.noImage}
                   </div>
                 )}
-                <h3>{project.name}</h3>
+                {/* The title link stretches over the whole card: one big touch target */}
+                <h3>
+                  {project.url ? (
+                    <a className={styles.cardLink} href={project.url}>
+                      {project.name}
+                    </a>
+                  ) : (
+                    project.name
+                  )}
+                </h3>
                 {project.description && <p>{project.description}</p>}
-                {(project.tags || project.url) && (
-                  <div className={styles.meta}>
-                    {project.tags && <span>{project.tags.join(' · ')}</span>}
-                    {project.url && (
-                      <a href={project.url}>
-                        {t.view}
-                        <span className='visually-hidden'> {project.name}</span> →
-                      </a>
-                    )}
-                  </div>
-                )}
+                {project.tags && <p className={styles.meta}>{project.tags.join(' · ')}</p>}
               </article>
             ))}
           </div>
