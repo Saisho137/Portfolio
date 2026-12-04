@@ -17,6 +17,10 @@ const staticImages = (): Plugin => ({
   }
 });
 
+const SPECS = ['src/**/*.spec.{ts,tsx}'];
+/** Specs marked `@vitest-environment node` */
+const NODE_SPECS = ['src/app/**/opengraph-image.spec.tsx'];
+
 export default defineConfig({
   plugins: [react(), staticImages()],
   resolve: {
@@ -24,8 +28,18 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
-    // e2e/ belongs to Playwright
-    include: ['src/**/*.spec.{ts,tsx}'],
+    // vmThreads reuses one worker per thread and runs each file in a fresh VM context
+    // instead of a fresh process + jsdom: about a third less wall-clock time. Specs in the
+    // `node` environment stay in forks: the VM context breaks Node's URL for next/og.
+    // `include` lives in each project: with `extends`, Vitest concatenates the root one
+    projects: [
+      {
+        extends: true,
+        // e2e/ belongs to Playwright
+        test: { name: 'dom', pool: 'vmThreads', include: SPECS, exclude: NODE_SPECS }
+      },
+      { extends: true, test: { name: 'node', pool: 'forks', include: NODE_SPECS } }
+    ],
     setupFiles: ['./vitest.setup.ts'],
     clearMocks: true,
     restoreMocks: true,

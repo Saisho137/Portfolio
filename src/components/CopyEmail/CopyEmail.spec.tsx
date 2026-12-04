@@ -8,6 +8,8 @@ import CopyEmail from './CopyEmail';
 
 const trackEvent = vi.hoisted(() => vi.fn());
 vi.mock('@/utils/analytics', () => ({ trackEvent }));
+const openUrl = vi.hoisted(() => vi.fn());
+vi.mock('@/utils/navigation', () => ({ openUrl }));
 
 const EMAIL = 'name@example.com';
 const labels = getDictionary('en').email;
@@ -79,14 +81,12 @@ describe('CopyEmail', () => {
   });
 
   it('falls back to mailto: when copying fails', async () => {
-    const assign = vi.fn();
-    vi.stubGlobal('location', { ...window.location, assign });
     const { user } = renderLink();
     stubClipboard(() => Promise.reject(new Error('denied')));
 
     await user.click(link());
 
-    expect(assign).toHaveBeenCalledWith(`mailto:${EMAIL}`);
+    expect(openUrl).toHaveBeenCalledWith(`mailto:${EMAIL}`);
     expect(screen.getByRole('status')).toBeEmptyDOMElement();
   });
 
