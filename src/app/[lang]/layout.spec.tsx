@@ -5,9 +5,7 @@ import type { Locale } from '@/i18n/config';
 
 import RootLayout, { generateMetadata, generateStaticParams } from './layout';
 
-vi.mock('@next/third-parties/google', () => ({
-  GoogleAnalytics: ({ gaId }: { gaId: string }) => <meta name='ga-test' content={gaId} />
-}));
+vi.mock('@/components/Analytics', () => ({ Analytics: () => <meta name='ga-test' /> }));
 
 const params = (lang: string) => Promise.resolve({ lang });
 
@@ -73,9 +71,7 @@ describe('RootLayout', () => {
       vi.stubEnv('VERCEL_ENV', 'production');
       const doc = await renderLayout();
 
-      expect(doc.querySelector('meta[name="ga-test"]')?.getAttribute('content')).toBe(
-        'G-Q7NJCZDQBL'
-      );
+      expect(doc.querySelector('meta[name="ga-test"]')).not.toBeNull();
     });
 
     it.each(['preview', undefined])('stays off elsewhere (VERCEL_ENV=%s)', async (env) => {

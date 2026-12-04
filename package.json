@@ -21,7 +21,6 @@
     "test:lighthouse": "BASE_URL=https://santiago-betancur-duque.vercel.app LH_STRICT=1 playwright test --project=lighthouse"
   },
   "dependencies": {
-    "@next/third-parties": "16.4.6",
     "next": "16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1"

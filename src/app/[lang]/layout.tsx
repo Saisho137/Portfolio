@@ -1,9 +1,9 @@
-import { GoogleAnalytics } from '@next/third-parties/google';
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 
+import { Analytics } from '@/components/Analytics';
 import { getDictionary } from '@/i18n/dictionaries';
-import { GA_MEASUREMENT_ID, isAnalyticsEnabled } from '@/utils/analytics';
+import { isAnalyticsEnabled } from '@/utils/analytics';
 import { buildSiteMetadata, generateJsonLd, serializeJsonLd } from '@/utils/helpers';
 import { THEME_COLORS, THEME_INIT_SCRIPT } from '@/utils/theme';
 
@@ -54,8 +54,8 @@ export default async function RootLayout({
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(generateJsonLd(lang)) }}
         />
         {children}
-        {/* Loads after hydration (async), never blocking the page. Production deploy only */}
-        {isAnalyticsEnabled() && <GoogleAnalytics gaId={GA_MEASUREMENT_ID} />}
+        {/* gtag.js loads when the browser is idle. Production deploy only */}
+        {isAnalyticsEnabled() && <Analytics />}
       </body>
     </html>
   );
