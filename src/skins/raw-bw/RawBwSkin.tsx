@@ -89,7 +89,6 @@ const RawBwSkin: FC<SkinProps> = ({ profile, dict, lang }) => {
                     className={styles.shot}
                     src={getProjectImage(project.image.id)}
                     alt={project.image.alt}
-                    placeholder='blur'
                     sizes='(width >= 45rem) 34rem, calc(100vw - 7.5rem)'
                   />
                 ) : (
