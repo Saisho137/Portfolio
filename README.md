@@ -16,7 +16,8 @@ Un solo contenido, en inglés (`/`) y español (`/es`), que se puede ver con tre
 - [Knip](https://knip.dev/) para código, exports y dependencias sin uso
 - ESLint 9 (flat config, `typescript-eslint` type-aware) + Prettier
 - [Volta](https://volta.sh/) para fijar Node.js y npm, y `devEngines` en `package.json` para exigirlas
-- Google Analytics 4 (`@next/third-parties`)
+- Google Analytics 4 (gtag.js con `next/script`)
+- [sharp](https://sharp.pixelplumbing.com/) para preparar las imágenes de proyectos
 
 ## Cómo empezar
 
@@ -46,6 +47,7 @@ Un solo contenido, en inglés (`/`) y español (`/es`), que se puede ver con tre
 | `npm run test:visual`     | Solo la regresión visual (`-- --update-snapshots` regenera las baselines)                   |
 | `npm run test:lighthouse` | Lighthouse estricto contra producción                                                       |
 | `npm run format`          | Prettier (`format:check` solo verifica)                                                     |
+| `npm run images -- <img>` | Convierte screenshots en masters WebP (ver [Editar el contenido](#editar-el-contenido))     |
 | `npm run prepush`         | Lint fix + format + typecheck + test + build                                                |
 
 ### Pruebas en navegador (`e2e/`)
@@ -104,7 +106,7 @@ La metadata (`buildSiteMetadata` en el layout), el JSON-LD (`WebSite` + `Profile
 
 ### Analítica
 
-Google Analytics 4 directo (sin Tag Manager), con `GoogleAnalytics` de `@next/third-parties`: se carga después de la hidratación (`async`), sin bloquear la página. Solo en el deploy de producción de Vercel (`VERCEL_ENV === 'production'`, leído en el build): `next dev`, los previews y las corridas locales (E2E, Lighthouse) no cuentan como visitas.
+Google Analytics 4 directo (sin Tag Manager ni `@next/third-parties`, cuyo componente no permite elegir cuándo cargar), en `src/components/Analytics/`. `gtag.js` (~180 KB, la mitad sin usar) se carga con `next/script` en `lazyOnload`: cuando el navegador queda libre después del `load`, sin competir por la red con el JS y las imágenes de la página (con red lenta, el `load` llegaba hasta 1.3 s antes). Un snippet inline (sin request) crea el `dataLayer` de entrada: la página vista y los eventos esperan ahí hasta que llega `gtag.js`. El costo, aceptado: una visita que se va antes de ese momento no se cuenta. Solo en el deploy de producción de Vercel (`VERCEL_ENV === 'production'`, leído en el build): `next dev`, los previews y las corridas locales (E2E, Lighthouse) no cuentan como visitas.
 
 - **Automático (medición mejorada de GA4)**: páginas vistas por idioma, fuente del tráfico, scroll y clics salientes (GitHub, LinkedIn, proyectos).
 - **Eventos propios** (`src/utils/analytics.ts`, tipados, sin datos personales): `email_copy` (evento clave: intención de contacto), `skin_change` (`skin`) y `theme_change` (`theme`). Los componentes llaman a `trackEvent`, no a la librería.
@@ -136,7 +138,7 @@ src/
 │   └── [lang]/           # Layout (metadata), página, aviso de privacidad e imágenes sociales
 ├── assets/
 │   ├── fonts/og/         # TTF solo para la imagen social (next/og no lee woff2)
-│   └── images/projects/  # Screenshots, importados estáticamente
+│   └── images/projects/  # Screenshots (masters WebP), importados estáticamente
 ├── components/
 │   └── SkinSwitcher/     # Selector de skins (client)
 ├── content/              # profile.{en,es}.json, tipos, loaders y registro de imágenes
@@ -160,11 +162,14 @@ Se tocan `src/content/profile.en.json` y `profile.es.json` (los textos traducido
 
 Para agregar una imagen de proyecto:
 
-1. Guardar el archivo en `src/assets/images/projects/`.
-2. Registrarlo en `src/content/images.ts` con un id.
-3. Referenciarlo en el JSON: `"image": { "id": "mi-proyecto", "alt": "…" }`.
+1. Exportar la screenshot en 16:10 (la card la recorta así, desde arriba) y como mínimo 1920 px de ancho, en PNG.
+2. `npm run images -- ruta/mi-proyecto.png`: la deja en `src/assets/images/projects/mi-proyecto.webp`, a 1920 px de ancho como máximo y calidad 90, sin metadatos. El nombre del archivo es el del original.
+3. Registrarla en `src/content/images.ts` con un id.
+4. Referenciarla en el JSON: `"image": { "id": "mi-proyecto", "alt": "…" }`.
 
 Un id inexistente rompe el build, y hay tests que verifican que no queden imágenes sin uso.
+
+El master no es lo que se descarga: `next/image` genera el `srcset` y Vercel entrega AVIF (o WebP si el navegador no lo soporta) del ancho que pide `sizes`. Por eso el master solo necesita los píxeles de la variante más grande: una card mide como máximo 34rem, que en pantallas 3x pide la de 1920 px (`images.deviceSizes` en `next.config.ts` no ofrece anchos mayores). Si cambia el layout de las cards, hay que volver a medir su ancho y actualizar `sizes` en `RawBwSkin.tsx`.
 
 ### Agregar una skin
 
