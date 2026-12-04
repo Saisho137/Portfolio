@@ -10,7 +10,7 @@ Un solo contenido, en inglés (`/`) y español (`/es`), que se puede ver con tre
 
 - [Next.js 16](https://nextjs.org/) (App Router, Turbopack, prerender estático) + [React 19](https://react.dev/)
 - TypeScript 6
-- CSS nativo: CSS Modules, `@layer`, nesting, `light-dark()`, `color-mix()`, unidades `dvh`/`svh`
+- CSS nativo: CSS Modules, `@layer`, nesting, `light-dark()`, `color-mix()`, unidades `dvh`/`svh`, tipografía y espaciado fluidos con [Utopia](https://utopia.fyi)
 - [Vitest](https://vitest.dev/) + [Testing Library](https://testing-library.com/) (`user-event`)
 - [Playwright](https://playwright.dev/) + [axe](https://github.com/dequelabs/axe-core-npm) + [Lighthouse](https://github.com/GoogleChrome/lighthouse) para las pruebas en navegador real
 - [Knip](https://knip.dev/) para código, exports y dependencias sin uso
@@ -182,6 +182,7 @@ El master no es lo que se descarga: `next/image` genera el `srcset` y Vercel ent
 - Imports absolutos con el alias `@/` → `src/`. El orden lo valida ESLint (`import/order`); VS Code no reordena imports (`.vscode/settings.json`) para no pelear con esa regla.
 - Formato: `.editorconfig` es la fuente única de espacios (indentación, LF, newline final) para todos los archivos y Prettier lo lee; `.prettierrc` solo tiene el estilo que difiere de los defaults; `.gitattributes` fuerza LF en git. VS Code formatea con Prettier al guardar y aplica los fixes de ESLint.
 - Estilos: CSS Modules nativos. Los selectores globales y los tokens comunes van en `globals.css`; cada skin define su paleta con `light-dark()` dentro de `@layer skin`.
+- Tamaños: escala fluida de [Utopia](https://utopia.fyi) en `globals.css` (`--step--2` … `--step-5` para texto, `--space-3xs` … `--space-3xl` y pares como `--space-s-m` para espacios). Todo crece linealmente entre 320 px y 1440 px de viewport (base de 16 a 18 px, ratio de 1.2 a 1.25) y queda fijo fuera de ese rango. Las skins eligen el paso según el rol (`step-0` el texto base, `step-1` subtítulos y lede, `step-3` los h2) en vez de escribir `clamp()` propios. Todo va en `rem` (+ `vw`), así que respeta el tamaño de letra que la persona configura en el navegador; los `px` quedan para bordes y outlines. Excepciones: los tamaños display (nombre, enlaces de contacto, 404) están calibrados para llenar su línea y dependen sobre todo de `vw` (los de raw-bw crecen más de 2.5×, así que con zoom no llegan al 200% que pide WCAG 1.4.4), y la geometría de layout (rail y logo de brutalist, sangría en `ch` de raw-color). Para cambiar la escala se regenera en utopia.fyi con esos parámetros.
 - Tests unitarios junto al archivo que prueban (`*.spec.ts(x)`), con `user-event` para las interacciones (`fireEvent` solo donde no alcanza, p. ej. `touchstart`). Los de navegador, en `e2e/`.
 - TypeScript estricto más `noUncheckedIndexedAccess`, `noUnusedLocals/Parameters` y `noFallthroughCasesInSwitch`. ESLint exige imports de solo tipos con `type` (no arrastran módulos al bundle), `eqeqeq` y sin `console.log`.
 - Commits con [Conventional Commits](https://www.conventionalcommits.org/): `tipo(scope): descripción`.

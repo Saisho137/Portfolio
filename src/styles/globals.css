@@ -51,6 +51,40 @@
     --page-bg: light-dark(#ffffff, #0b0b0b);
     --page-fg: light-dark(#0b0b0b, #f2f2f0);
 
+    /*
+     * Fluid type and space scales (utopia.fyi): every size grows linearly from a 320px
+     * viewport (20rem) to 1440px (90rem) and stays fixed outside that range. Type: 16px → 18px
+     * base, ratio 1.2 → 1.25. Space: multiples of the base (3xs 0.25 … 3xl 6), plus one-up
+     * pairs (s-m: s on phones, m on desktop) for gutters that should grow faster than text.
+     * All in rem (+ vw), so they follow the browser's font size setting. Every step keeps
+     * max ≤ 2.5 × min, so its text still reaches 200% when zooming (WCAG 1.4.4).
+     * Skins pick steps by role. Display sizes (names, contact links, 404) stay off the scale:
+     * they are sized to fill their line, so they follow the viewport; raw-bw's go past 2.5×.
+     */
+    --step--2: clamp(0.6944rem, 0.6871rem + 0.0365vw, 0.72rem);
+    --step--1: clamp(0.8333rem, 0.8143rem + 0.0952vw, 0.9rem);
+    --step-0: clamp(1rem, 0.9643rem + 0.1786vw, 1.125rem);
+    --step-1: clamp(1.2rem, 1.1411rem + 0.2946vw, 1.4063rem);
+    --step-2: clamp(1.44rem, 1.3492rem + 0.454vw, 1.7578rem);
+    --step-3: clamp(1.728rem, 1.5939rem + 0.6704vw, 2.1973rem);
+    --step-4: clamp(2.0736rem, 1.8813rem + 0.9614vw, 2.7466rem);
+    --step-5: clamp(2.4883rem, 2.2183rem + 1.3499vw, 3.4332rem);
+
+    --space-3xs: clamp(0.25rem, 0.2411rem + 0.0446vw, 0.2813rem);
+    --space-2xs: clamp(0.5rem, 0.4821rem + 0.0893vw, 0.5625rem);
+    --space-xs: clamp(0.75rem, 0.7232rem + 0.1339vw, 0.8438rem);
+    --space-s: clamp(1rem, 0.9643rem + 0.1786vw, 1.125rem);
+    --space-m: clamp(1.5rem, 1.4464rem + 0.2679vw, 1.6875rem);
+    --space-l: clamp(2rem, 1.9286rem + 0.3571vw, 2.25rem);
+    --space-xl: clamp(3rem, 2.8929rem + 0.5357vw, 3.375rem);
+    --space-2xl: clamp(4rem, 3.8571rem + 0.7143vw, 4.5rem);
+    --space-3xl: clamp(6rem, 5.7857rem + 1.0714vw, 6.75rem);
+    --space-s-m: clamp(1rem, 0.8036rem + 0.9821vw, 1.6875rem);
+    --space-s-xl: clamp(1rem, 0.3214rem + 3.3929vw, 3.375rem);
+    --space-m-2xl: clamp(1.5rem, 0.6429rem + 4.2857vw, 4.5rem);
+    --space-l-2xl: clamp(2rem, 1.2857rem + 3.5714vw, 4.5rem);
+    --space-xl-3xl: clamp(3rem, 1.9286rem + 5.3571vw, 6.75rem);
+
     /* SkinSwitcher geometry, shared so skins can keep their last content clear of it */
     --switcher-option: 2.75rem;
     --switcher-offset: max(1rem, env(safe-area-inset-bottom));

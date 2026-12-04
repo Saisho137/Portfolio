@@ -7,8 +7,8 @@
     --hair: light-dark(rgb(0 0 0 / 0.22), rgb(255 255 255 / 0.22));
     --mono: var(--raw-bw-mono), ui-monospace, monospace;
     --sans: var(--raw-bw-sans), system-ui, sans-serif;
-    --pad: clamp(0.9rem, 2.5vw, 1.75rem);
-    --tag: clamp(0.66rem, 0.64rem + 0.1vw, 0.74rem);
+    --pad: var(--space-s-m);
+    --tag: var(--step--2);
 
     display: grid;
     gap: var(--pad);
@@ -18,7 +18,7 @@
       max(var(--pad), env(safe-area-inset-left));
     background: var(--bg);
     color: var(--fg);
-    font: 400 clamp(1rem, 0.96rem + 0.2vw, 1.125rem) / 1.6 var(--mono);
+    font: 400 var(--step-0) / 1.6 var(--mono);
     isolation: isolate;
 
     /* ── Static: SVG grain jittered with steps() + slow rolling scanline ── */
@@ -174,12 +174,12 @@
 
   .skin h2 {
     margin-bottom: 1rem;
-    font: 700 clamp(1.5rem, 1.1rem + 1.6vw, 2.6rem) / 1 var(--sans);
+    font: 700 var(--step-3) / 1 var(--sans);
     letter-spacing: -0.02em;
   }
 
   .skin h3 {
-    font: 650 clamp(1.15rem, 1rem + 0.6vw, 1.5rem) / 1.15 var(--sans);
+    font: 650 var(--step-1) / 1.15 var(--sans);
     letter-spacing: -0.01em;
   }
 
@@ -199,6 +199,7 @@
     }
 
     & h1 {
+      /* Display size, off the type scale: sized to fill its line, so it follows the viewport (vw) */
       font: 750 clamp(3rem, 1rem + 10vw, 10.5rem) / 0.86 var(--sans);
       font-variation-settings: 'opsz' 96;
       letter-spacing: -0.045em;
@@ -237,7 +238,7 @@
 
   .lede {
     max-width: 34ch;
-    font: 400 clamp(1.15rem, 1rem + 0.6vw, 1.5rem) / 1.4 var(--sans);
+    font: 400 var(--step-1) / 1.4 var(--sans);
   }
 
   .about {
@@ -441,6 +442,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0 1.5ch;
+    /* Display size, off the type scale: sized to fill its line, so it follows the viewport (vw) */
     font: 750 clamp(2rem, 1rem + 5.5vw, 6rem) / 1 var(--sans);
     letter-spacing: -0.04em;
     overflow-wrap: anywhere;

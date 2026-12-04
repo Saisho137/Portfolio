@@ -14,7 +14,7 @@
     --c-list: light-dark(#00737d, #6fe0e8);
     --mono: var(--raw-color-mono), ui-monospace, monospace;
     --serif: var(--raw-color-serif), 'Times New Roman', serif;
-    --tag-size: clamp(0.66rem, 0.63rem + 0.15vw, 0.76rem);
+    --tag-size: var(--step--2);
     --indent: clamp(1.1ch, 2.6vw, 2.25ch);
 
     min-height: 100dvh;
@@ -23,7 +23,7 @@
       max(1rem, env(safe-area-inset-left));
     background: var(--paper);
     color: var(--ink);
-    font: 400 clamp(1.05rem, 1rem + 0.3vw, 1.25rem) / 1.6 var(--serif);
+    font: 400 var(--step-0) / 1.6 var(--serif);
     isolation: isolate;
 
     & > * {
@@ -174,7 +174,7 @@
     background: color-mix(in oklab, var(--paper) 88%, transparent);
     backdrop-filter: blur(6px);
     color: var(--muted);
-    font: 400 0.72rem / 1.6 var(--mono);
+    font: 400 var(--step--2) / 1.6 var(--mono);
 
     & b {
       color: var(--ink);
@@ -194,7 +194,7 @@
   }
 
   .titleLine {
-    font: 400 clamp(0.95rem, 0.9rem + 0.3vw, 1.1rem) / 1.6 var(--mono);
+    font: 400 var(--step-0) / 1.6 var(--mono);
   }
 
   .skin section {
@@ -203,6 +203,7 @@
 
   .skin h1 {
     padding-block: 0.15em;
+    /* Display size, off the type scale: sized to fill its line, so it follows the viewport (vw) */
     font: 600 clamp(2.6rem, 1.4rem + 6vw, 6.25rem) / 0.95 var(--serif);
     letter-spacing: -0.025em;
     text-wrap: balance;
@@ -214,13 +215,13 @@
   }
 
   .skin h2 {
-    font: 600 clamp(1.6rem, 1.2rem + 1.6vw, 2.5rem) / 1.15 var(--serif);
+    font: 600 var(--step-3) / 1.15 var(--serif);
     letter-spacing: -0.01em;
   }
 
   .skin h3 {
     margin-block-start: 1.25rem;
-    font: 600 clamp(1.15rem, 1rem + 0.5vw, 1.4rem) / 1.2 var(--serif);
+    font: 600 var(--step-1) / 1.2 var(--serif);
   }
 
   .skin p {
@@ -230,7 +231,7 @@
 
   .lede {
     max-width: 38ch;
-    font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.55rem);
+    font-size: var(--step-1);
     line-height: 1.45;
   }
 
@@ -369,6 +370,7 @@
   .contact {
     display: grid;
     gap: 0.25rem;
+    /* Display size, off the type scale: sized to fill its line, so it follows the viewport (vw) */
     font: 600 clamp(1.8rem, 1rem + 4vw, 4rem) / 1.1 var(--serif);
     letter-spacing: -0.02em;
     overflow-wrap: anywhere;
