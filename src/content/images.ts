@@ -6,8 +6,10 @@ import kakeibo from '@/assets/images/projects/kakeibo.webp';
 import portfolio from '@/assets/images/projects/portfolio.webp';
 
 /**
- * Static imports give next/image the intrinsic size, a blur placeholder and a
- * content-hashed file. profile.json references these by id.
+ * Static imports give next/image the intrinsic size and a content-hashed file.
+ * profile.json references these by id. No blur placeholder: its data URL ships twice in
+ * the HTML (markup + RSC payload) for images that load lazily below the hero, and it
+ * pushed /es past the ~14.6 KB of TCP's first round trip.
  */
 export const projectImages: Record<string, StaticImageData> = {
   'agenda-comfama': agendaComfama,
