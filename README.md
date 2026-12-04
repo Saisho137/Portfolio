@@ -162,10 +162,11 @@ Se tocan `src/content/profile.en.json` y `profile.es.json` (los textos traducido
 
 Para agregar una imagen de proyecto:
 
-1. Exportar la screenshot en 16:10 (la card la recorta así, desde arriba) y como mínimo 1920 px de ancho, en PNG.
-2. `npm run images -- ruta/mi-proyecto.png`: la deja en `src/assets/images/projects/mi-proyecto.webp`, a 1920 px de ancho como máximo y calidad 90, sin metadatos. El nombre del archivo es el del original.
-3. Registrarla en `src/content/images.ts` con un id.
-4. Referenciarla en el JSON: `"image": { "id": "mi-proyecto", "alt": "…" }`.
+1. Componer la imagen con el mismo estilo que las demás: ventana de frente (sin inclinación) sobre un degradado propio del proyecto, de la misma familia que los otros (saturación y luminosidad parecidas, otro tono). En raw-bw las imágenes se ven en gris hasta el hover: en reposo las cards quedan parejas y el color de cada una aparece con la interacción. Las actuales están hechas con [PostSpark](https://postspark.app/).
+2. Exportarla en PNG, de 1920 px de ancho o más. 16:10 es lo ideal; 16:9 (el export gratis de PostSpark) también sirve.
+3. `npm run images -- ruta/mi-proyecto.png`: la recorta a 16:10 como lo hace la card (`cover`, anclada arriba: los lados por igual y luego el borde inferior) y la deja en `src/assets/images/projects/mi-proyecto.webp`, a 1920 px de ancho como máximo y calidad 90, sin metadatos. El nombre del archivo es el del original.
+4. Registrarla en `src/content/images.ts` con un id.
+5. Referenciarla en el JSON: `"image": { "id": "mi-proyecto", "alt": "…" }`.
 
 Un id inexistente rompe el build, y hay tests que verifican que no queden imágenes sin uso.
 
