@@ -61,4 +61,8 @@ describe('next.config', () => {
     // A script-src would block Next's inline scripts and GA on the prerendered pages
     expect(headers['Content-Security-Policy']).not.toContain('script-src');
   });
+
+  it('serves AVIF to browsers that accept it, WebP otherwise', () => {
+    expect(nextConfig.images?.formats).toEqual(['image/avif', 'image/webp']);
+  });
 });

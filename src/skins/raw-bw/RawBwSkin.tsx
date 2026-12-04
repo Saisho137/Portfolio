@@ -90,7 +90,7 @@ const RawBwSkin: FC<SkinProps> = ({ profile, dict, lang }) => {
                     src={getProjectImage(project.image.id)}
                     alt={project.image.alt}
                     placeholder='blur'
-                    sizes='(width >= 40rem) 36rem, 100vw'
+                    sizes='(width >= 45rem) 34rem, calc(100vw - 7.5rem)'
                   />
                 ) : (
                   <div className={`${styles.shot} ${styles.placeholder}`} aria-hidden='true'>
