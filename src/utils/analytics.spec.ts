@@ -2,26 +2,30 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { isAnalyticsEnabled, trackEvent } from './analytics';
 
-const sendGAEvent = vi.hoisted(() => vi.fn());
-vi.mock('@next/third-parties/google', () => ({ sendGAEvent }));
-
 describe('trackEvent', () => {
   afterEach(() => {
     delete window.dataLayer;
   });
 
-  it('sends a GA4 event with its parameters once the GA script set up the dataLayer', () => {
+  it('queues a GA4 event with its parameters once the GA snippet set up the dataLayer', () => {
     window.dataLayer = [];
 
     trackEvent('skin_change', { skin: 'brutalist' });
 
-    expect(sendGAEvent).toHaveBeenCalledWith('event', 'skin_change', { skin: 'brutalist' });
+    // gtag.js ignores arrays: each command must be an `arguments` object
+    const [command] = window.dataLayer;
+    expect(Object.prototype.toString.call(command)).toBe('[object Arguments]');
+    expect(Array.from(command as ArrayLike<unknown>)).toEqual([
+      'event',
+      'skin_change',
+      { skin: 'brutalist' }
+    ]);
   });
 
-  it('does nothing without the GA script (dev, previews, tests)', () => {
+  it('does nothing without the GA snippet (dev, previews, tests)', () => {
     trackEvent('email_copy', {});
 
-    expect(sendGAEvent).not.toHaveBeenCalled();
+    expect(window.dataLayer).toBeUndefined();
   });
 });
 

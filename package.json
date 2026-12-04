@@ -18,10 +18,10 @@
     "knip": "knip",
     "test:e2e": "playwright test",
     "test:visual": "playwright test --project=visual",
-    "test:lighthouse": "BASE_URL=https://santiago-betancur-duque.vercel.app LH_STRICT=1 playwright test --project=lighthouse"
+    "test:lighthouse": "BASE_URL=https://santiago-betancur-duque.vercel.app LH_STRICT=1 playwright test --project=lighthouse",
+    "images": "node scripts/optimize-images.mts"
   },
   "dependencies": {
-    "@next/third-parties": "16.4.6",
     "next": "16.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1"
@@ -49,6 +49,7 @@
     "knip": "6.49.0",
     "lighthouse": "13.6.0",
     "prettier": "3.10.1",
+    "sharp": "0.35.5",
     "typescript": "6.0.3",
     "typescript-eslint": "8.74.0",
     "vite": "8.4.0",
