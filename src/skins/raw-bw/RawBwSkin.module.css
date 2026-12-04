@@ -248,15 +248,26 @@
   /* ── Work ── */
   /* `--cols` (set by the skin from the number of projects) caps the cards per row: a
      column is never narrower than 1/cols of the row, nor than 18rem on small screens.
-     Each card stays at most 36rem wide, so 2 per row don't turn into posters on wide screens */
+     Each card stays at most 36rem wide, so 2 per row don't turn into posters on wide screens.
+     Container units, not %: a % inside max() can't resolve while the page measures its
+     intrinsic width, and it pushed the whole page wider on phones */
+  .work {
+    container-type: inline-size;
+  }
+
   .grid {
     --cols: 3;
+    /* Row width: the whole section, up to 36rem per card */
+    --row: min(100cqi, var(--cols) * 36rem + (var(--cols) - 1) * var(--pad));
 
     display: grid;
-    max-inline-size: calc(var(--cols) * 36rem + (var(--cols) - 1) * var(--pad));
+    max-inline-size: var(--row);
     grid-template-columns: repeat(
       auto-fit,
-      minmax(min(100%, max(18rem, (100% - (var(--cols) - 1) * var(--pad)) / var(--cols))), 1fr)
+      minmax(
+        min(100cqi, max(18rem, (var(--row) - (var(--cols) - 1) * var(--pad)) / var(--cols))),
+        1fr
+      )
     );
     gap: var(--pad);
   }

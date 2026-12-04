@@ -82,7 +82,7 @@ const RawBwSkin: FC<SkinProps> = ({ profile, dict, lang }) => {
           </div>
         </section>
 
-        <section id='work' data-el='section#work'>
+        <section id='work' className={styles.work} data-el='section#work'>
           <h2>{t.work}</h2>
           <div
             className={styles.grid}
