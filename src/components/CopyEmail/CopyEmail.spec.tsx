@@ -73,11 +73,16 @@ describe('CopyEmail', () => {
     stubClipboard(() => Promise.resolve());
 
     await user.click(link());
-    act(() => {
-      vi.advanceTimersByTime(2500);
+    // The message and its clear timer appear once the clipboard promise settles, which can
+    // land after the click resolves (CI under load): wait for the message, then keep
+    // advancing the clock until the timer that clears it has run
+    await vi.waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(labels.copied));
+    await vi.waitFor(() => {
+      act(() => {
+        vi.advanceTimersByTime(2500);
+      });
+      expect(screen.getByRole('status')).toBeEmptyDOMElement();
     });
-
-    expect(screen.getByRole('status')).toBeEmptyDOMElement();
   });
 
   it('falls back to mailto: when copying fails', async () => {
