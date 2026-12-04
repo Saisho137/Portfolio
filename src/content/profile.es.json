@@ -40,7 +40,7 @@
     {
       "name": "Arka",
       "description": "Proyecto final de AceleraTI: backend dirigido por eventos para un distribuidor B2B ficticio, con 9 microservicios, sagas, CQRS y patrón outbox.",
-      "url": "https://github.com/Saisho137/Arka",
+      "url": "https://saisho137.github.io/arka-docs/",
       "image": {
         "id": "arka",
         "alt": "Diagrama de contenedores de Arka (C4 nivel 2): API Gateway, microservicios y Apache Kafka"

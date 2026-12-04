@@ -40,7 +40,7 @@
     {
       "name": "Arka",
       "description": "AceleraTI capstone: event-driven backend for a fictional B2B distributor, with 9 microservices, sagas, CQRS and the outbox pattern.",
-      "url": "https://github.com/Saisho137/Arka",
+      "url": "https://saisho137.github.io/arka-docs/",
       "image": {
         "id": "arka",
         "alt": "Arka container diagram (C4 level 2): API Gateway, microservices and Apache Kafka"
