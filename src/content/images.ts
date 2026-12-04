@@ -1,9 +1,9 @@
 import type { StaticImageData } from 'next/image';
 
-import agendaComfama from '@/assets/images/projects/agenda-comfama.png';
-import arka from '@/assets/images/projects/arka.png';
-import kakeibo from '@/assets/images/projects/kakeibo.png';
-import portfolio from '@/assets/images/projects/portfolio.png';
+import agendaComfama from '@/assets/images/projects/agenda-comfama.webp';
+import arka from '@/assets/images/projects/arka.webp';
+import kakeibo from '@/assets/images/projects/kakeibo.webp';
+import portfolio from '@/assets/images/projects/portfolio.webp';
 
 /**
  * Static imports give next/image the intrinsic size, a blur placeholder and a
