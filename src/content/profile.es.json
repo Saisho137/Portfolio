@@ -1,15 +1,15 @@
 {
   "name": "Santiago Betancur Duque",
   "role": "Senior Software Engineer",
-  "summary": "Senior Software Engineer que entrega productos web rápidos, accesibles y seguros de punta a punta: React, Next.js y Angular, y servicios Spring Boot en AWS.",
+  "summary": "Senior Software Engineer que construye productos web rápidos, accesibles y seguros de punta a punta: de React, Next.js y Angular a Spring Boot en AWS.",
   "location": {
     "city": "Medellín",
     "country": "Colombia",
     "countryCode": "CO"
   },
   "about": [
-    "Ingeniero Informático de Medellín, Colombia, que construye software en producción en Pragma desde 2024: frontends en React, Next.js y Angular y servicios reactivos en Spring Boot sobre AWS.",
-    "Parto de la necesidad del negocio, elijo el diseño correcto y lo construyo con Arquitectura Limpia, EDA y DDD, midiendo los resultados en rendimiento, seguridad y SEO."
+    "Ingeniero Informático de Medellín, Colombia, que entrega software en producción en Pragma desde 2024: interfaces en React, Next.js y Angular, servicios en Java y Spring Boot sobre AWS y la modernización de sistemas legados.",
+    "Parto de la necesidad del negocio, diseño la solución adecuada y la construyo con Arquitectura Limpia, EDA y DDD, midiendo el resultado en rendimiento, seguridad y adopción. En el camino he guiado a más de 30 desarrolladores hasta su contratación y he definido estándares de ingeniería en varios equipos."
   ],
   "links": {
     "github": "https://github.com/Saisho137",
@@ -65,19 +65,22 @@
       "url": "https://www.pragma.co/",
       "start": "2024-02",
       "highlights": [
-        "De practicante a Senior en dos años, en proyectos financieros, de contenido y herramientas internas.",
-        "Construí en solitario un sitio público (Next.js, Spring Boot, AWS): Core Web Vitals 94–100, más de 96% de cobertura de pruebas y puntaje perfecto en SonarQube.",
-        "Cerré hallazgos críticos de DAST/SAST para un cliente financiero y lo endurecí con reCAPTCHA v3 Enterprise y React Server Components.",
-        "Participé en un agente de IA interno sobre Slack (AWS Bedrock, pgvector, Terraform) que automatiza flujos de toda la compañía."
+        "De practicante a Senior en dos años, con entregas de punta a punta en plataformas financieras, de contenido e internas.",
+        "Desarrollé en equipo la migración de un sistema de pagos crítico de AS400 a una aplicación web en Next.js, que le permite al cliente ampliar de 6 a 50 personas el equipo que lo opera.",
+        "Reemplacé los bots RPA que conciliaban los pagos del banco por un microservicio en Spring Boot sobre SNS/SQS: de una conciliación diaria a una cada 10 minutos, habilitando los pagos inmediatos.",
+        "Construí de punta a punta el sitio público de un cliente financiero (Next.js, Spring Boot, AWS): Core Web Vitals de 94 a 100, más de 96% de cobertura de pruebas y puntaje perfecto en SonarQube.",
+        "Lideré el cierre de hallazgos críticos de Fluid Attacks (DAST/SAST/SCA) e impulsé los estándares de revisión, rendimiento y seguridad que adoptó toda el área de tecnología del cliente.",
+        "Participé en un agente de IA interno sobre Slack (AWS Bedrock, Lambda, pgvector, Terraform) que automatiza en toda la compañía las solicitudes de TI, SAP y seguridad.",
+        "Bajé los despliegues de aplicaciones de back-office de horas a minutos con pipelines de Azure DevOps hacia S3 y CloudFront, y recuperé más de 330 pruebas unitarias que fallaban."
       ]
     },
     {
-      "role": "Embajador de IA y cofundador de la iniciativa de IA Frontend",
+      "role": "Embajador de IA y cofundador de la iniciativa de IA de Frontend",
       "company": "Pragma",
       "url": "https://www.pragma.co/",
       "start": "2025-06",
       "highlights": [
-        "Llevé herramientas de IA para programar a toda la compañía y cofundé la iniciativa de IA de Frontend: más de 4 charlas y el rediseño del framework de madurez del rol."
+        "Estandaricé herramientas y prácticas de IA para programar (Claude Code, Kiro, GitHub Copilot) en toda la compañía y cofundé la iniciativa de IA de Frontend: más de 5 charlas, activos reutilizables y el rediseño del marco de madurez del rol."
       ]
     },
     {
@@ -87,7 +90,7 @@
       "start": "2024-04",
       "end": "2025-05",
       "highlights": [
-        "Mentor de 3 cohortes del bootcamp full-stack (Angular + Spring Boot): más de 30 estudiantes contratados."
+        "Mentor de 3 ediciones del bootcamp (Angular + Spring Boot) con sesiones, revisiones de código y seguimiento 1:1: más de 30 estudiantes contratados de forma indefinida."
       ]
     }
   ],
@@ -142,28 +145,24 @@
         "React",
         "Next.js",
         "Angular",
+        "CSS",
+        "Tailwind CSS",
         "Redux",
         "NgRx",
+        "TanStack Query",
+        "Storybook",
         "Gatsby",
         "GraphQL",
-        "Contentful",
-        "SCSS",
-        "Storybook"
+        "Contentful"
       ]
     },
     {
       "category": "Backend",
-      "items": [
-        "Spring Boot",
-        "Spring WebFlux",
-        "Node.js",
-        "Express",
-        "REST",
-        "Kafka",
-        "PostgreSQL",
-        "MongoDB",
-        "DynamoDB"
-      ]
+      "items": ["Spring Boot", "Spring WebFlux", "Node.js", "Express", "REST", "OpenAPI", "gRPC"]
+    },
+    {
+      "category": "Datos y mensajería",
+      "items": ["PostgreSQL", "MongoDB", "Redis", "DynamoDB", "Kafka", "Amazon SNS/SQS"]
     },
     {
       "category": "Cloud y DevOps",
@@ -174,27 +173,28 @@
         "Amazon S3",
         "Amazon CloudFront",
         "Amazon RDS",
+        "Amazon EKS",
         "GCP",
         "Docker",
+        "Kubernetes",
         "Terraform",
         "Azure DevOps",
         "Jenkins",
-        "GitHub Actions",
-        "Splunk"
+        "GitHub Actions"
       ]
     },
     {
-      "category": "Testing y seguridad",
+      "category": "Testing y calidad",
       "items": [
         "Jest",
         "Vitest",
         "Testing Library",
         "Playwright",
+        "Stryker",
         "JUnit",
         "Mockito",
-        "Stryker",
-        "Snyk",
-        "Fluid Attacks"
+        "PITest",
+        "SonarQube"
       ]
     },
     {
@@ -203,9 +203,12 @@
         "Arquitectura limpia",
         "Arquitectura hexagonal",
         "Microservicios",
+        "Backend for Frontend",
         "EDA",
         "DDD",
         "SSR/SSG",
+        "SSO/OIDC",
+        "Modernización de sistemas legados",
         "Scrum",
         "Kanban",
         "SEO",
@@ -215,7 +218,7 @@
     },
     {
       "category": "Herramientas de IA",
-      "items": ["GitHub Copilot", "Cursor", "Kiro", "Claude Code"]
+      "items": ["Claude Code", "Kiro", "GitHub Copilot"]
     }
   ]
 }

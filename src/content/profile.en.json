@@ -1,15 +1,15 @@
 {
   "name": "Santiago Betancur Duque",
   "role": "Senior Software Engineer",
-  "summary": "Senior Software Engineer shipping fast, accessible and secure web products end to end: React, Next.js and Angular frontends, Spring Boot services on AWS.",
+  "summary": "Senior Software Engineer building fast, accessible and secure web products end to end, from React, Next.js and Angular to Spring Boot on AWS.",
   "location": {
     "city": "Medellín",
     "country": "Colombia",
     "countryCode": "CO"
   },
   "about": [
-    "Computer Engineer from Medellín, Colombia, building production software at Pragma since 2024: React, Next.js and Angular frontends and reactive Spring Boot services on AWS.",
-    "I start from the business need, choose the right design and build it with Clean Architecture, EDA and DDD, measuring the results in performance, security and SEO."
+    "Computer Engineer from Medellín, Colombia, shipping production software at Pragma since 2024: React, Next.js and Angular interfaces, Java and Spring Boot services on AWS, and the modernization of legacy systems.",
+    "I start from the business need, design the right solution and build it with Clean Architecture, EDA and DDD, measuring the outcome in performance, security and adoption. Along the way I have mentored 30+ developers into permanent roles and set engineering standards across teams."
   ],
   "links": {
     "github": "https://github.com/Saisho137",
@@ -65,10 +65,13 @@
       "url": "https://www.pragma.co/",
       "start": "2024-02",
       "highlights": [
-        "Intern to Senior in two years, across financial, content and internal-tooling projects.",
-        "Built a public website solo (Next.js, Spring Boot, AWS): Core Web Vitals 94–100, 96%+ test coverage and a perfect SonarQube score.",
-        "Closed critical DAST/SAST findings for a financial client and hardened it with reCAPTCHA v3 Enterprise and React Server Components.",
-        "Helped build an internal AI agent on Slack (AWS Bedrock, pgvector, Terraform) that automates company-wide workflows."
+        "Intern to Senior in two years, delivering end to end across financial, content and internal platforms.",
+        "Co-built the migration of a business-critical payments system from AS400 to a Next.js web app, so the client can grow the team that operates it from 6 to 50 people.",
+        "Replaced the RPA bots that reconciled bank payments with a Spring Boot microservice on SNS/SQS: from once a day to every 10 minutes, enabling instant payments.",
+        "Built a financial client’s public website end to end (Next.js, Spring Boot, AWS): Core Web Vitals 94–100, 96%+ test coverage and a perfect SonarQube score.",
+        "Led the remediation of critical Fluid Attacks findings (DAST/SAST/SCA) and drove the review, performance and security standards adopted across the client’s technology area.",
+        "Helped build an internal AI agent on Slack (AWS Bedrock, Lambda, pgvector, Terraform) that automates IT, SAP and security requests company-wide.",
+        "Cut back-office deployments from hours to minutes with Azure DevOps pipelines to S3 and CloudFront, and brought 330+ failing unit tests back to green."
       ]
     },
     {
@@ -77,7 +80,7 @@
       "url": "https://www.pragma.co/",
       "start": "2025-06",
       "highlights": [
-        "Rolled out AI coding tools across the company and co-founded the Frontend AI initiative: 4+ talks and a redesigned role maturity framework."
+        "Standardized AI coding tools and practices (Claude Code, Kiro, GitHub Copilot) across the company, and co-founded the Frontend AI initiative: 5+ talks, reusable assets and a redesigned role maturity framework."
       ]
     },
     {
@@ -87,7 +90,7 @@
       "start": "2024-04",
       "end": "2025-05",
       "highlights": [
-        "Mentored 3 full-stack bootcamp cohorts (Angular + Spring Boot): 30+ students hired."
+        "Mentored 3 bootcamp editions (Angular + Spring Boot) through sessions, code reviews and 1:1 follow-ups: 30+ students hired into permanent roles."
       ]
     }
   ],
@@ -146,28 +149,24 @@
         "React",
         "Next.js",
         "Angular",
+        "CSS",
+        "Tailwind CSS",
         "Redux",
         "NgRx",
+        "TanStack Query",
+        "Storybook",
         "Gatsby",
         "GraphQL",
-        "Contentful",
-        "SCSS",
-        "Storybook"
+        "Contentful"
       ]
     },
     {
       "category": "Backend",
-      "items": [
-        "Spring Boot",
-        "Spring WebFlux",
-        "Node.js",
-        "Express",
-        "REST",
-        "Kafka",
-        "PostgreSQL",
-        "MongoDB",
-        "DynamoDB"
-      ]
+      "items": ["Spring Boot", "Spring WebFlux", "Node.js", "Express", "REST", "OpenAPI", "gRPC"]
+    },
+    {
+      "category": "Data & Messaging",
+      "items": ["PostgreSQL", "MongoDB", "Redis", "DynamoDB", "Kafka", "Amazon SNS/SQS"]
     },
     {
       "category": "Cloud & DevOps",
@@ -178,27 +177,28 @@
         "Amazon S3",
         "Amazon CloudFront",
         "Amazon RDS",
+        "Amazon EKS",
         "GCP",
         "Docker",
+        "Kubernetes",
         "Terraform",
         "Azure DevOps",
         "Jenkins",
-        "GitHub Actions",
-        "Splunk"
+        "GitHub Actions"
       ]
     },
     {
-      "category": "Testing & Security",
+      "category": "Testing & Quality",
       "items": [
         "Jest",
         "Vitest",
         "Testing Library",
         "Playwright",
+        "Stryker",
         "JUnit",
         "Mockito",
-        "Stryker",
-        "Snyk",
-        "Fluid Attacks"
+        "PITest",
+        "SonarQube"
       ]
     },
     {
@@ -207,9 +207,12 @@
         "Clean Architecture",
         "Hexagonal Architecture",
         "Microservices",
+        "Backend for Frontend",
         "EDA",
         "DDD",
         "SSR/SSG",
+        "SSO/OIDC",
+        "Legacy modernization",
         "Scrum",
         "Kanban",
         "SEO",
@@ -219,7 +222,7 @@
     },
     {
       "category": "AI Tools",
-      "items": ["GitHub Copilot", "Cursor", "Kiro", "Claude Code"]
+      "items": ["Claude Code", "Kiro", "GitHub Copilot"]
     }
   ]
 }
