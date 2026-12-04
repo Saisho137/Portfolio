@@ -56,6 +56,16 @@
         "alt": "Página de inicio de Agenda Comfama"
       },
       "tags": ["Gatsby", "GraphQL", "Contentful", "SEO", "ARIA"]
+    },
+    {
+      "name": "BeatHub",
+      "description": "Convierte tu historial de Spotify en estadísticas (tops, décadas, horas de escucha) con login OAuth PKCE. Spotify limita la app a 5 usuarios, así que el enlace lleva al repo para clonarla.",
+      "url": "https://github.com/Saisho137/BeatHub",
+      "image": {
+        "id": "beathub",
+        "alt": "Página de inicio de BeatHub en modo oscuro: \"Your Spotify, in numbers\" junto a un gato con audífonos en un sillón"
+      },
+      "tags": ["Next.js", "React", "JavaScript", "Bootstrap", "Spotify Web API", "OAuth PKCE"]
     }
   ],
   "experience": [

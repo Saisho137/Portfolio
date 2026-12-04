@@ -2,6 +2,7 @@ import type { StaticImageData } from 'next/image';
 
 import agendaComfama from '@/assets/images/projects/agenda-comfama.webp';
 import arka from '@/assets/images/projects/arka.webp';
+import beathub from '@/assets/images/projects/beathub.webp';
 import kakeibo from '@/assets/images/projects/kakeibo.webp';
 import portfolio from '@/assets/images/projects/portfolio.webp';
 
@@ -14,6 +15,7 @@ import portfolio from '@/assets/images/projects/portfolio.webp';
 export const projectImages: Record<string, StaticImageData> = {
   'agenda-comfama': agendaComfama,
   arka,
+  beathub,
   kakeibo,
   portfolio
 };
