@@ -30,9 +30,17 @@ const nextConfig: NextConfig = {
   // The root layout lives under [lang]: unmatched URLs need app/global-not-found.tsx
   // to get a full document (with <html lang>) instead of Next's bare fallback
   experimental: { globalNotFound: true },
-  // AVIF first (~20–30% lighter than WebP); browsers without it get WebP. Same URL, the
-  // optimizer picks by the Accept header
-  images: { formats: ['image/avif', 'image/webp'] },
+  images: {
+    // AVIF first (~20–30% lighter than WebP); browsers without it get WebP. Same URL, the
+    // optimizer picks by the Accept header
+    formats: ['image/avif', 'image/webp'],
+    // The srcset candidates. The only next/image are the project shots: at most 34rem wide,
+    // so 1920 (the masters' width) covers 3x screens; 2048/3840 would only upscale. Their
+    // `sizes` uses calc(), which Next can't parse, so it lists every width: keeping the list
+    // short keeps the prerendered HTML under the ~14.6 KB of TCP's first round trip
+    deviceSizes: [384, 640, 750, 828, 1080, 1200, 1920],
+    imageSizes: []
+  },
   // Every response, static files included. Vercel applies them at the edge
   headers() {
     return Promise.resolve([{ source: '/:path*', headers: SECURITY_HEADERS }]);

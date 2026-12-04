@@ -65,4 +65,13 @@ describe('next.config', () => {
   it('serves AVIF to browsers that accept it, WebP otherwise', () => {
     expect(nextConfig.images?.formats).toEqual(['image/avif', 'image/webp']);
   });
+
+  it('never offers srcset widths above the 1920 px image masters', () => {
+    const widths = [
+      ...(nextConfig.images?.deviceSizes ?? []),
+      ...(nextConfig.images?.imageSizes ?? [])
+    ];
+
+    expect(Math.max(...widths)).toBe(1920);
+  });
 });
