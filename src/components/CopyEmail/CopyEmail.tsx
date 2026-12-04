@@ -5,6 +5,7 @@ import { type AnchorHTMLAttributes, type FC, type MouseEvent, useEffect, useStat
 import { EmailAddress } from '@/components/EmailAddress';
 import type { Dictionary } from '@/i18n/dictionaries';
 import { trackEvent } from '@/utils/analytics';
+import { openUrl } from '@/utils/navigation';
 
 const FEEDBACK_MS = 2500;
 
@@ -42,7 +43,7 @@ const CopyEmail: FC<CopyEmailProps> = ({ email, labels, className, ...anchorProp
         setCopied(true);
         trackEvent('email_copy', {});
       },
-      () => window.location.assign(href)
+      () => openUrl(href)
     );
   };
 
