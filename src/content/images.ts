@@ -8,7 +8,7 @@ import portfolio from '@/assets/images/projects/portfolio.webp';
 
 /**
  * Static imports give next/image the intrinsic size and a content-hashed file.
- * profile.json references these by id. No blur placeholder: its data URL ships twice in
+ * The profile JSONs reference these by id. No blur placeholder: its data URL ships twice in
  * the HTML (markup + RSC payload) for images that load lazily below the hero, and it
  * pushed /es past the ~14.6 KB of TCP's first round trip.
  */

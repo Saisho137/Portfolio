@@ -34,7 +34,7 @@ const COLORS = {
   hair: 'rgba(255, 255, 255, 0.25)'
 };
 
-/** Social card in the raw-bw style, prerendered at build time from profile.json */
+/** Social card in the raw-bw style, prerendered at build time from the profile */
 export default async function Image({ params }: { params: Promise<{ lang: string }> }) {
   const lang = toLocale((await params).lang);
   const profile = getProfile(lang);
