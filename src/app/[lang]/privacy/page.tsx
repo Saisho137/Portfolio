@@ -64,6 +64,12 @@ export default async function PrivacyPage(props: LangParams) {
         <time dateTime={NOTICE_UPDATED}>{formatYearMonth(NOTICE_UPDATED, lang)}</time>
       </p>
       <p>
+        {/* Legal text, only in English */}
+        <a href='/licenses.txt' hrefLang='en'>
+          {notice.licenses}
+        </a>
+      </p>
+      <p>
         <a href={getLanguageLinks(lang).find(({ current }) => current)?.href}>← {notice.home}</a>
       </p>
     </main>

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 import type { Locale } from '@/i18n/config';
 
-/** Last change to the notice, `YYYY-MM`: update it with any change to the texts below */
+/** Last change to the notice, `YYYY-MM`: update it with any change to the sections below */
 export const NOTICE_UPDATED = '2026-10';
 
 const GOOGLE_PARTNER_SITES = 'https://policies.google.com/technologies/partner-sites';
@@ -13,6 +13,7 @@ interface Notice {
   description: string;
   updated: string;
   home: string;
+  licenses: string;
   sections: { heading: string; body: ReactNode }[];
 }
 
@@ -28,6 +29,7 @@ export const getNotice = (lang: Locale, email: ReactNode): Notice =>
       description: 'What this site measures, why, and how to exercise your rights.',
       updated: 'Last updated',
       home: 'Back to the home page',
+      licenses: 'Third-party licenses',
       sections: [
         {
           heading: 'Who is responsible',
@@ -78,6 +80,7 @@ export const getNotice = (lang: Locale, email: ReactNode): Notice =>
       description: 'Qué mide este sitio, para qué y cómo ejercer tus derechos.',
       updated: 'Última actualización',
       home: 'Volver al inicio',
+      licenses: 'Licencias de terceros',
       sections: [
         {
           heading: 'Responsable',

@@ -61,6 +61,14 @@ describe.each(LOCALES)('PrivacyPage in "%s"', (lang) => {
     );
   });
 
+  it('links to the third-party licenses', async () => {
+    await renderPage();
+
+    expect(
+      screen.getByRole('link', { name: lang === 'en' ? 'Third-party licenses' : /Licencias/ })
+    ).toHaveAttribute('href', '/licenses.txt');
+  });
+
   it('keeps itself out of search results, with its own canonical and hreflang', async () => {
     const metadata = await generateMetadata(params(lang));
 
