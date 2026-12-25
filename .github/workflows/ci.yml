@@ -29,6 +29,8 @@ jobs:
       # devEngines rejects an npm outside 11.10–11.x: use the exact one pinned for Volta
       - run: npm install -g "npm@$(node -p "require('./package.json').volta.npm")"
       - run: npm ci
+      # Known vulnerabilities in what ships (dev tooling is excluded); fails on high or critical
+      - run: npm audit --omit=dev --audit-level=high
 
       # Check-only variants of what prepush auto-fixes
       - run: npm run format:check
