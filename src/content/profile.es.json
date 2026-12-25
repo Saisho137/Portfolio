@@ -19,7 +19,7 @@
   "projects": [
     {
       "name": "Kakeibo",
-      "description": "App de finanzas personales para Android, de código abierto: registro rápido de gastos al estilo Monefy, con pagos recurrentes, recordatorios y deudas. El enlace lleva a la descarga del APK.",
+      "description": "App de finanzas personales para Android, con código público: registro rápido de gastos inspirado en Monefy, con pagos recurrentes, recordatorios y deudas. El enlace lleva a la descarga del APK.",
       "url": "https://github.com/Saisho137/saisho_kakeibo/releases/latest",
       "image": {
         "id": "kakeibo",
