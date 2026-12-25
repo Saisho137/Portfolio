@@ -19,7 +19,7 @@
   "projects": [
     {
       "name": "Kakeibo",
-      "description": "Open source personal finance app for Android: fast expense tracking in the style of Monefy, with recurring payments, reminders and debts. The link leads to the APK download.",
+      "description": "Source-available personal finance app for Android: fast expense tracking inspired by Monefy, with recurring payments, reminders and debts. The link leads to the APK download.",
       "url": "https://github.com/Saisho137/saisho_kakeibo/releases/latest",
       "image": {
         "id": "kakeibo",
