@@ -66,6 +66,15 @@ test.describe('routes', () => {
     });
   }
 
+  test('serves the third-party licenses as plain text', async ({ request }) => {
+    const response = await request.get('/licenses.txt');
+
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toContain('text/plain');
+    expect(response.headers()['x-robots-tag']).toBe('noindex');
+    expect(await response.text()).toContain('SIL OPEN FONT LICENSE');
+  });
+
   test('lists both languages with hreflang in the sitemap', async ({ request }) => {
     const sitemap = await (await request.get('/sitemap.xml')).text();
 
