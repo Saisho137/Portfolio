@@ -8,9 +8,10 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
-    # Same window as min-release-age in .npmrc: npm would reject anything newer
+    # Same window as min-release-age in .npmrc: npm would reject anything newer.
+    # Security updates skip the cooldown
     cooldown:
-      default-days: 3
+      default-days: 2
     commit-message:
       prefix: chore
       include: scope
@@ -35,7 +36,7 @@ updates:
     schedule:
       interval: monthly
     cooldown:
-      default-days: 3
+      default-days: 2
     commit-message:
       prefix: ci
     groups:
